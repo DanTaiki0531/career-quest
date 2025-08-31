@@ -1,0 +1,377 @@
+.dashboard {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.dashboard-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.page-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #d4af37;
+  font-size: 32px;
+  font-weight: bold;
+  margin: 0 0 10px 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.title-icon {
+  color: #d4af37;
+  filter: drop-shadow(0 2px 4px rgba(212, 175, 55, 0.3));
+}
+
+.page-subtitle {
+  color: #b0b0b0;
+  font-size: 16px;
+  margin: 0;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.dashboard-card {
+  background: linear-gradient(135deg, #2d2d44 0%, #1e1e30 100%);
+  border: 2px solid #d4af37;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 16px rgba(212, 175, 55, 0.2);
+  transition: all 0.3s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.3);
+}
+
+.card-header {
+  margin-bottom: 20px;
+  border-bottom: 1px solid #4a4a6a;
+  padding-bottom: 12px;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #d4af37;
+  font-size: 18px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.card-icon {
+  color: #d4af37;
+  filter: drop-shadow(0 2px 4px rgba(212, 175, 55, 0.3));
+}
+
+/* メインクエストカード */
+.main-quest-card {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, #4a2c7a 0%, #2d1b4e 100%);
+  border-color: #9c27b0;
+}
+
+.main-quest-content {
+  text-align: center;
+}
+
+.quest-text {
+  font-size: 20px;
+  color: #ffffff;
+  margin-bottom: 20px;
+  padding: 20px;
+  background: rgba(156, 39, 176, 0.2);
+  border-radius: 8px;
+  border: 1px solid #9c27b0;
+}
+
+.edit-quest-btn {
+  background: linear-gradient(135deg, #9c27b0 0%, #7b1fa2 100%);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.edit-quest-btn:hover {
+  background: linear-gradient(135deg, #ab47bc 0%, #8e24aa 100%);
+  transform: translateY(-2px);
+}
+
+/* 統計カード */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 15px;
+  background: rgba(212, 175, 55, 0.1);
+  border-radius: 8px;
+  border: 1px solid #d4af37;
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: bold;
+  color: #d4af37;
+  margin-bottom: 5px;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: #b0b0b0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* クエストカード */
+.quests-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.quest-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: rgba(45, 45, 68, 0.6);
+  border-radius: 6px;
+  border-left: 4px solid #d4af37;
+  transition: all 0.3s ease;
+}
+
+.quest-item:hover {
+  background: rgba(45, 45, 68, 0.8);
+  transform: translateX(4px);
+}
+
+.quest-info {
+  flex: 1;
+}
+
+.quest-title {
+  color: #ffffff;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.quest-reward {
+  color: #28a745;
+  font-size: 12px;
+}
+
+.overdue-icon {
+  color: #dc3545;
+}
+
+.pending-icon {
+  color: #ffc107;
+}
+
+.no-quests {
+  text-align: center;
+  color: #b0b0b0;
+  font-style: italic;
+  padding: 20px;
+}
+
+/* イベントカード */
+.events-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.event-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: rgba(45, 45, 68, 0.6);
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.event-item:hover {
+  background: rgba(45, 45, 68, 0.8);
+}
+
+.event-type-icon {
+  font-size: 20px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(212, 175, 55, 0.2);
+}
+
+.event-info {
+  flex: 1;
+}
+
+.event-title {
+  color: #ffffff;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.event-date {
+  color: #b0b0b0;
+  font-size: 12px;
+}
+
+/* 実績カード */
+.achievements-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.achievement-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.achievement-item.unlocked {
+  background: rgba(40, 167, 69, 0.2);
+  border: 1px solid #28a745;
+}
+
+.achievement-item.locked {
+  background: rgba(108, 117, 125, 0.2);
+  border: 1px solid #6c757d;
+  opacity: 0.6;
+}
+
+.achievement-icon {
+  font-size: 20px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.achievement-info {
+  flex: 1;
+}
+
+.achievement-title {
+  color: #ffffff;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.achievement-description {
+  color: #b0b0b0;
+  font-size: 12px;
+}
+
+/* 日次進捗カード */
+.daily-progress-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.progress-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #4a4a6a;
+}
+
+.progress-item:last-child {
+  border-bottom: none;
+}
+
+.progress-value {
+  color: #d4af37;
+  font-weight: bold;
+}
+
+.daily-bonus-claimed {
+  text-align: center;
+  color: #28a745;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 10px;
+  background: rgba(40, 167, 69, 0.2);
+  border-radius: 6px;
+  border: 1px solid #28a745;
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 768px) {
+  .dashboard {
+    padding: 10px;
+  }
+  
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .main-quest-card {
+    grid-column: 1;
+  }
+  
+  .page-title {
+    font-size: 24px;
+  }
+  
+  .quest-text {
+    font-size: 16px;
+    padding: 15px;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  
+  .dashboard-card {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .stat-value {
+    font-size: 20px;
+  }
+  
+  .quest-item,
+  .event-item,
+  .achievement-item {
+    padding: 10px;
+  }
+}
