@@ -17,7 +17,7 @@ import { useQuestStore } from '../../store/questStore';
 import './Dashboard.css';
 
 const Dashboard: React.FC = () => {
-  const { user, addExp } = useAuthStore();
+  const { addExp } = useAuthStore();
   const { quests, fetchQuests } = useQuestStore();
   const { companies, fetchCompanies } = useCompanyStore();
   const [hasClaimedDailyBonus, setHasClaimedDailyBonus] = useState(false);

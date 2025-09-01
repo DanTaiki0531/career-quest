@@ -18,11 +18,20 @@ function App() {
   const { isAuthenticated, initialize, initialized } = useAuthStore();
 
   useEffect(() => {
+    console.log('App: Initializing auth store...');
     initialize();
   }, [initialize]);
 
+  useEffect(() => {
+    console.log('App state:', { isAuthenticated, initialized });
+  }, [isAuthenticated, initialized]);
+
   if (!initialized) {
-    return <div>Loading...</div>;
+    return (
+      <div className="loading-screen">
+        🏰 Career Quest を読み込み中...
+      </div>
+    );
   }
 
   return (

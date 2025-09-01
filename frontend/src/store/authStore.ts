@@ -29,24 +29,37 @@ interface AuthState {
 }
 
 export const useAuthStore = create<AuthState>((set, get) => {
-  const token = localStorage.getItem('token');
-  
   return {
     user: null,
-    isAuthenticated: !!token,
-    token: token,
+    isAuthenticated: false,
+    token: null,
     initialized: false,
 
     initialize: () => {
-      const token = localStorage.getItem('token');
-      if (token) {
+      try {
+        const token = localStorage.getItem('token');
+        console.log('Auth initialize: token found:', !!token);
+        
+        if (token) {
+          set({
+            isAuthenticated: true,
+            token: token,
+            initialized: true,
+          });
+          console.log('Auth initialized: isAuthenticated=true');
+        } else {
+          set({
+            isAuthenticated: false,
+            token: null,
+            initialized: true,
+          });
+          console.log('Auth initialized: isAuthenticated=false');
+        }
+      } catch (error) {
+        console.error('Auth initialization error:', error);
         set({
-          isAuthenticated: true,
-          token: token,
-          initialized: true,
-        });
-      } else {
-        set({
+          isAuthenticated: false,
+          token: null,
           initialized: true,
         });
       }
@@ -54,12 +67,14 @@ export const useAuthStore = create<AuthState>((set, get) => {
 
     login: async (name: string, password: string) => {
       try {
-        const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/auth/login`, {
+        const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5001';
+        console.log('Login: Using API URL:', apiUrl);
+        const response = await fetch(`${apiUrl}/api/auth/login`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
           },
-          body: JSON.stringify({ name, password }),
+          body: JSON.stringify({ email: name, password }),
         });
 
         const data = await response.json();
@@ -91,12 +106,14 @@ export const useAuthStore = create<AuthState>((set, get) => {
 
     register: async (name: string, password: string) => {
       try {
-        const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/auth/register`, {
+        const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5001';
+        console.log('Register: Using API URL:', apiUrl);
+        const response = await fetch(`${apiUrl}/api/auth/register`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
           },
-          body: JSON.stringify({ name, password }),
+          body: JSON.stringify({ email: name, name, password }),
         });
 
         const data = await response.json();

@@ -1,13 +1,13 @@
 import {
-    BookOpen,
-    Calendar,
-    Crown,
-    Home,
-    LogOut,
-    Map,
-    Scroll,
-    User,
-    Zap
+  BookOpen,
+  Calendar,
+  Crown,
+  Home,
+  LogOut,
+  Map,
+  Scroll,
+  User,
+  Zap
 } from 'lucide-react';
 import React from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -36,7 +36,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
     logout();
   };
 
-  const expPercentage = user ? (user.exp / user.maxExp) * 100 : 0;
+  const expPercentage = user ? (user.exp / (user.maxExp || 100)) * 100 : 0;
 
   return (
     <div className="layout">

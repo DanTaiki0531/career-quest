@@ -14,6 +14,9 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key';
 
+// ユーザーを保存するメモリストレージ
+const users = [];
+
 // Rate limiting
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
@@ -49,19 +52,17 @@ app.get('/', (req, res) => {
   res.json({ 
     message: 'Career Quest API Server',
     version: '1.0.0',
-    status: 'running'
+    status: 'running',
+    mode: 'memory'
   });
 });
 
-// API routes (simplified for now)
+// API routes
 app.get('/api/test', (req, res) => {
   res.json({ message: 'API is working!' });
 });
 
-// Mock authentication routes
-// ユーザーを保存するメモリストレージ
-const users = [];
-
+// 認証関連のエンドポイント
 // 登録エンドポイント
 app.post('/api/auth/register', async (req, res) => {
   try {
@@ -127,6 +128,7 @@ app.post('/api/auth/register', async (req, res) => {
   }
 });
 
+// ログインエンドポイント
 app.post('/api/auth/login', async (req, res) => {
   try {
     const { name, password } = req.body;
@@ -186,55 +188,193 @@ app.post('/api/auth/login', async (req, res) => {
   }
 });
 
-// Mock quest routes
-app.get('/api/quests', (req, res) => {
-  res.json({
-    quests: [
-      {
-        id: '1',
-        title: '履歴書を更新する',
-        description: '最新の経験とスキルを反映した履歴書を作成する',
-        type: 'メイン',
-        category: '書類作成',
-        status: '未開始',
-        difficulty: 2,
-        expReward: 50,
-        deadline: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
-        createdAt: new Date()
-      },
-      {
-        id: '2',
-        title: 'IT企業を10社リサーチ',
-        description: '興味のあるIT企業について詳しく調べる',
-        type: 'サブ',
-        category: '企業研究',
-        status: '進行中',
-        difficulty: 3,
-        expReward: 100,
-        deadline: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000),
-        createdAt: new Date()
+// クエスト関連API
+app.get('/api/quests', async (req, res) => {
+  try {
+    // モックデータ
+    res.json({
+      success: true,
+      data: {
+        quests: [
+          {
+            id: '1',
+            title: '履歴書を更新する',
+            description: '最新の経験とスキルを反映した履歴書を作成する',
+            quest_type: 'メイン',
+            category: '書類作成',
+            status: '未開始',
+            difficulty: 2,
+            exp_reward: 50,
+            deadline: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
+            created_at: new Date()
+          },
+          {
+            id: '2',
+            title: 'IT企業を10社リサーチ',
+            description: '興味のあるIT企業について詳しく調べる',
+            quest_type: 'サブ',
+            category: '企業研究',
+            status: '進行中',
+            difficulty: 3,
+            exp_reward: 100,
+            deadline: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000),
+            created_at: new Date()
+          }
+        ]
       }
-    ]
-  });
+    });
+  } catch (error) {
+    console.error('Quest API error:', error);
+    res.status(500).json({
+      success: false,
+      message: 'クエスト取得中にエラーが発生しました'
+    });
+  }
 });
 
-// Mock company routes
-app.get('/api/companies', (req, res) => {
-  res.json({
-    companies: [
-      {
-        id: '1',
-        name: 'テックイノベーション株式会社',
-        industry: 'IT・ソフトウェア',
-        size: '中小企業',
-        location: '東京都渋谷区',
-        status: '興味あり',
-        notes: '革新的なWebサービスを開発する会社。技術力重視の文化が魅力的。',
-        applicationDate: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000),
-        createdAt: new Date()
+// クエスト作成API
+app.post('/api/quests', async (req, res) => {
+  try {
+    const { title, description, questType, category, difficulty, expReward, deadline } = req.body;
+    
+    if (!title) {
+      return res.status(400).json({
+        success: false,
+        message: 'クエストタイトルは必須です'
+      });
+    }
+
+    const quest = {
+      id: Date.now().toString(),
+      title,
+      description,
+      quest_type: questType || 'メイン',
+      category,
+      status: '未開始',
+      difficulty: difficulty || 1,
+      exp_reward: expReward || 0,
+      deadline: deadline ? new Date(deadline) : null,
+      created_at: new Date()
+    };
+
+    res.status(201).json({
+      success: true,
+      message: 'クエストが作成されました',
+      data: { quest }
+    });
+  } catch (error) {
+    console.error('Quest creation error:', error);
+    res.status(500).json({
+      success: false,
+      message: 'サーバーエラーが発生しました'
+    });
+  }
+});
+
+// クエスト完了API
+app.patch('/api/quests/:id/complete', async (req, res) => {
+  try {
+    const { id } = req.params;
+    
+    res.json({
+      success: true,
+      message: 'クエストが完了しました',
+      data: { questId: id }
+    });
+  } catch (error) {
+    console.error('Quest completion error:', error);
+    res.status(500).json({
+      success: false,
+      message: 'サーバーエラーが発生しました'
+    });
+  }
+});
+
+// クエスト削除API
+app.delete('/api/quests/:id', async (req, res) => {
+  try {
+    const { id } = req.params;
+    
+    res.json({
+      success: true,
+      message: 'クエストが削除されました',
+      data: { questId: id }
+    });
+  } catch (error) {
+    console.error('Quest deletion error:', error);
+    res.status(500).json({
+      success: false,
+      message: 'サーバーエラーが発生しました'
+    });
+  }
+});
+
+// 企業関連API
+app.get('/api/companies', async (req, res) => {
+  try {
+    // モックデータ
+    res.json({
+      success: true,
+      data: {
+        companies: [
+          {
+            id: '1',
+            name: 'テックイノベーション株式会社',
+            industry: 'IT・ソフトウェア',
+            company_size: '中小企業',
+            location: '東京都渋谷区',
+            status: '興味あり',
+            notes: '革新的なWebサービスを開発する会社。技術力重視の文化が魅力的。',
+            application_date: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000),
+            created_at: new Date()
+          }
+        ]
       }
-    ]
-  });
+    });
+  } catch (error) {
+    console.error('Company API error:', error);
+    res.status(500).json({
+      success: false,
+      message: '企業情報取得中にエラーが発生しました'
+    });
+  }
+});
+
+// 企業作成API
+app.post('/api/companies', async (req, res) => {
+  try {
+    const { name, industry, companySize, location, status, notes } = req.body;
+    
+    if (!name) {
+      return res.status(400).json({
+        success: false,
+        message: '企業名は必須です'
+      });
+    }
+
+    const company = {
+      id: Date.now().toString(),
+      name,
+      industry,
+      company_size: companySize,
+      location,
+      status: status || '興味あり',
+      notes,
+      created_at: new Date()
+    };
+
+    res.status(201).json({
+      success: true,
+      message: '企業情報が作成されました',
+      data: { company }
+    });
+  } catch (error) {
+    console.error('Company creation error:', error);
+    res.status(500).json({
+      success: false,
+      message: 'サーバーエラーが発生しました'
+    });
+  }
 });
 
 // 404 handler
@@ -263,6 +403,7 @@ app.listen(PORT, () => {
   console.log(`🚀 Server is running on port ${PORT}`);
   console.log(`📍 API endpoints available at http://localhost:${PORT}/api`);
   console.log(`🏥 Health check available at http://localhost:${PORT}/health`);
+  console.log(`⚠️ Running in MEMORY mode (PostgreSQL disabled)`);
 });
 
 module.exports = app;

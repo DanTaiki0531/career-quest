@@ -38,7 +38,7 @@ interface CompanyState {
   updateStatus: (id: string, status: Company['status']) => Promise<void>;
 }
 
-export const useCompanyStore = create<CompanyState>((set, get) => ({
+export const useCompanyStore = create<CompanyState>((set) => ({
   companies: [],
   loading: false,
   error: null,

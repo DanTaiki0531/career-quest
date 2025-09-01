@@ -1,7 +1,8 @@
 import { DataTypes, Model, Optional } from 'sequelize';
-import { sequelize } from '../config/database';
+import sequelize from '../config/database';
 
-interface UserAttributes {
+// User interface definitions
+export interface UserAttributes {
   id: string;
   name: string;
   email: string;
@@ -15,7 +16,16 @@ interface UserAttributes {
   updated_at?: Date;
 }
 
-interface UserCreationAttributes extends Optional<UserAttributes, 'id' | 'level' | 'exp' | 'max_exp' | 'avatar_data' | 'active_title' | 'created_at' | 'updated_at'> {}
+export interface UserCreationAttributes extends Optional<UserAttributes, 'id' | 'level' | 'exp' | 'max_exp' | 'avatar_data' | 'active_title' | 'created_at' | 'updated_at'> {}
+
+export interface UserUpdateAttributes extends Partial<Omit<UserAttributes, 'id' | 'created_at' | 'updated_at'>> {}
+
+// Avatar data type definition
+export interface AvatarData {
+  hairStyle: string;
+  outfit: string;
+  accessory: string;
+}
 
 class User extends Model<UserAttributes, UserCreationAttributes> implements UserAttributes {
   public id!: string;
@@ -29,6 +39,44 @@ class User extends Model<UserAttributes, UserCreationAttributes> implements User
   public active_title?: string;
   public readonly created_at!: Date;
   public readonly updated_at!: Date;
+
+  // Helper methods
+  public getAvatarData(): AvatarData {
+    try {
+      return JSON.parse(this.avatar_data) as AvatarData;
+    } catch {
+      return {
+        hairStyle: 'default',
+        outfit: 'default',
+        accessory: 'none',
+      };
+    }
+  }
+
+  public setAvatarData(avatarData: AvatarData): void {
+    this.avatar_data = JSON.stringify(avatarData);
+  }
+
+  public addExperience(exp: number): { leveledUp: boolean; newLevel: number } {
+    this.exp += exp;
+    let leveledUp = false;
+    let newLevel = this.level;
+
+    while (this.exp >= this.max_exp) {
+      this.exp -= this.max_exp;
+      newLevel++;
+      leveledUp = true;
+      this.max_exp = Math.floor(100 * Math.pow(1.2, newLevel - 1));
+    }
+
+    this.level = newLevel;
+    return { leveledUp, newLevel };
+  }
+
+  public toSafeJSON(): Omit<UserAttributes, 'password_hash'> {
+    const { password_hash, ...safeData } = this.toJSON() as UserAttributes;
+    return safeData;
+  }
 }
 
 User.init(
@@ -41,8 +89,10 @@ User.init(
     name: {
       type: DataTypes.STRING,
       allowNull: false,
+      unique: true,
       validate: {
         len: [1, 50],
+        notEmpty: true,
       },
     },
     email: {
@@ -51,17 +101,23 @@ User.init(
       unique: true,
       validate: {
         isEmail: true,
+        notEmpty: true,
       },
     },
     password_hash: {
       type: DataTypes.STRING,
       allowNull: false,
+      validate: {
+        notEmpty: true,
+        len: [6, 255],
+      },
     },
     level: {
       type: DataTypes.INTEGER,
       defaultValue: 1,
       validate: {
         min: 1,
+        max: 100,
       },
     },
     exp: {
@@ -85,16 +141,40 @@ User.init(
         outfit: 'default',
         accessory: 'none',
       }),
+      validate: {
+        isValidJSON(value: string) {
+          try {
+            JSON.parse(value);
+          } catch {
+            throw new Error('Avatar data must be valid JSON');
+          }
+        },
+      },
     },
     active_title: {
       type: DataTypes.STRING,
       allowNull: true,
+      validate: {
+        len: [0, 100],
+      },
     },
   },
   {
     sequelize,
     tableName: 'users',
     modelName: 'User',
+    paranoid: false,
+    timestamps: true,
+    indexes: [
+      {
+        unique: true,
+        fields: ['name'],
+      },
+      {
+        unique: true,
+        fields: ['email'],
+      },
+    ],
   }
 );
 

@@ -17,6 +17,17 @@ body {
   flex-direction: column;
 }
 
+/* Loading Screen */
+.loading-screen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  color: white;
+  font-size: 18px;
+}
+
 /* ファンタジーRPG風のスタイリング */
 .fantasy-card {
   background: linear-gradient(135deg, #2d2d44 0%, #1e1e30 100%);
